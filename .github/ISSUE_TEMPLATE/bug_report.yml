@@ -1,0 +1,61 @@
+name: "بلاغ عن خطأ"
+description: "أبلغ عن خطأ يمكن إعادة إنتاجه في دار ياجزي أو لغة ياجزي."
+title: "[خطأ] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: "أين ظهر الخطأ؟"
+      options:
+        - "قواعد اللغة أو كتابة الكود"
+        - "المترجم"
+        - "التنفيذ أو النتيجة"
+        - "رسالة خطأ أو تشخيص"
+        - "التثبيت أو تشغيل الدار"
+        - "التعلم أو واجهة الاستخدام"
+        - "أخرى"
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: "معرّف نسخة دار ياجزي"
+      description: "مثال: c17f7a62"
+      placeholder: "c17f7a62"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "خطوات إعادة إنتاج الخطأ"
+      description: "اكتب الخطوات بالترتيب."
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "ما النتيجة المتوقعة؟"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "ما النتيجة التي ظهرت فعلياً؟"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: "مثال برمجي أو رسالة الخطأ (اختياري)"
+      description: "أزل أي معلومات خاصة أو أسرار قبل الإرسال."
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: "معلومات إضافية عن بيئة التشغيل (اختياري)"
+      description: "إصدار Windows وأي تفاصيل قد تساعد على إعادة إنتاج المشكلة."
+    validations:
+      required: false
